@@ -5,7 +5,7 @@ Utilise Tkinter et ttk.Treeview pour afficher les résultats de manière tabulai
 """
 
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 
 class IhmGui:
     """Interface graphique en Tkinter pour Bellman-Ford et Dijkstra."""
@@ -25,6 +25,15 @@ class IhmGui:
         self._creer_widgets()
 
     def _creer_widgets(self):
+        # Création de la barre de menu
+        menubar = tk.Menu(self.root)
+        menu_fichier = tk.Menu(menubar, tearoff=0)
+        menu_fichier.add_command(label="Ouvrir un Graphe", command=self.charger_fichier)
+        menu_fichier.add_separator()
+        menu_fichier.add_command(label="Quitter", command=self.root.destroy)
+        menubar.add_cascade(label="Fichier", menu=menu_fichier)
+        self.root.config(menu=menubar)
+
         # Cadre supérieur (Contrôles)
         frame_controls = tk.Frame(self.root, pady=10)
         frame_controls.pack(fill=tk.X, padx=10)
@@ -58,12 +67,20 @@ class IhmGui:
         scrollbar = ttk.Scrollbar(self.frame_result, orient="vertical", command=self.tree.yview)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.tree.configure(yscrollcommand=scrollbar.set)
-        
-        # Cadre inférieur (Quitter)
-        frame_bottom = tk.Frame(self.root, pady=10)
-        frame_bottom.pack(fill=tk.X, padx=10)
-        btn_quitter = tk.Button(frame_bottom, text="Quitter", command=self.root.destroy, bg="#ffcccc")
-        btn_quitter.pack(side=tk.RIGHT, padx=5)
+
+    def charger_fichier(self):
+        filename = filedialog.askopenfilename(
+            title="Sélectionner un fichier de graphe",
+            filetypes=[("Fichiers texte", "*.txt"), ("Tous les fichiers", "*.*")]
+        )
+        if filename:
+            try:
+                self.__controleur.charger_fichier(filename)
+                self.rafraichir_sommets()
+                self.tree.delete(*self.tree.get_children())
+                messagebox.showinfo("Succès", "Graphe chargé avec succès.")
+            except Exception as e:
+                messagebox.showerror("Erreur", f"Erreur lors du chargement : {e}")
 
     def rafraichir_sommets(self):
         """Met à jour la liste des sommets dans la liste déroulante."""

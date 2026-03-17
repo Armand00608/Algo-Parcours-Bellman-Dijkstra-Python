@@ -11,7 +11,10 @@ from metier.Dijkstra import Dijkstra
 
 class Controleur:
 	def __init__(self):
-		nomFichier = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "Exo1.txt")
+		self.__sommets = []
+		self.__arcs = []
+
+	def charger_fichier(self, nomFichier):
 		analyseFichier = AnalyseFichier(nomFichier)
 		self.__sommets = analyseFichier.getSommets()
 		self.__arcs = analyseFichier.getArcs()
