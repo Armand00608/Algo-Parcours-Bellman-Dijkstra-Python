@@ -1,0 +1,16 @@
+5 10
+s
+a
+c
+b
+d
+s a 3
+s c 5
+c d 5
+b d 1
+d b 3
+a b 5
+a c 1
+c a 1
+d s 3
+c b 5
